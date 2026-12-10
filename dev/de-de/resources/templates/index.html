@@ -32,8 +32,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@700;800&amp;display=swap">
   <link rel="stylesheet" href="/harbordesk/assets/site.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Harbor Desk", "legalName": "Harbor Desk, Inc.", "url": "https://phavesoftware.github.io/harbordesk/de-de/", "logo": "https://phavesoftware.github.io/harbordesk/assets/logo.png", "slogan": "Churn kommen sehen. Vor der Verlängerung handeln.", "description": "Harbor Desk is a customer success platform for B2B SaaS companies with 50 to 2,000 employees: health scores, playbooks and executive business reviews built from usage data.", "foundingDate": "2019", "numberOfEmployees": {"@type": "QuantitativeValue", "value": 140}, "address": {"@type": "PostalAddress", "streetAddress": "220 Wharf Street", "addressLocality": "Portland", "addressRegion": "ME", "postalCode": "04101", "addressCountry": "US"}}</script>
+  <script src="/harbordesk/assets/dev-port.js"></script>
   <!-- PHAVE SITE TAG GOES HERE -->
-  <script async src="http://beacon.local-phave.localhost:3000/bambino.js" data-phv-tenant="acme" data-phv-key="phv_wk_OOqtk86aN_cAqBa_VGaUvQFnkjl4hXLQ" data-phv-consent="opt_out"></script>
+  <script>hdPhaveTag("http://beacon.local-phave.localhost:{port}/bambino.js", {"data-phv-tenant": "acme", "data-phv-key": "phv_wk_OOqtk86aN_cAqBa_VGaUvQFnkjl4hXLQ", "data-phv-consent": "opt_out"})</script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -60,6 +61,22 @@
           <li><a href="/harbordesk/dev/de-de/resources/templates/" hreflang="de-DE" lang="de-DE" aria-current="true"><img src="/harbordesk/assets/flags/de.svg" alt="" class="flag" width="20" height="14"><span>Deutsch</span></a></li>
       </ul>
     </details>
+    <div class="dev-corner">
+    <details class="port-picker">
+      <summary aria-label="Lokaler Phave-Port: 3000" title="Lokaler Phave-Port"><span class="port-now">:3000</span></summary>
+      <div class="port-menu">
+        <p class="port-title">Lokaler Phave-Port</p>
+        <button type="button" data-port="3000">3000</button>
+        <button type="button" data-port="3100">3100</button>
+        <button type="button" data-port="3200">3200</button>
+        <button type="button" data-port="3300">3300</button>
+        <form class="port-form">
+          <input type="number" name="port" min="1" max="65535" inputmode="numeric" aria-label="Anderer Port" placeholder="Anderer Port">
+          <button type="submit">Verwenden</button>
+        </form>
+      </div>
+    </details>
+    </div>
   </div>
 </header>
 <main id="main">

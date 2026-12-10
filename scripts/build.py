@@ -46,6 +46,21 @@ DEV_TAG = (
     'data-phv-key="phv_wk_OOqtk86aN_cAqBa_VGaUvQFnkjl4hXLQ" '
     'data-phv-consent="opt_out"></script>'
 )
+# The Port menu's quick picks on the dev copy; any other port can be typed.
+DEV_PORT_DEFAULT = 3000
+DEV_PORTS = (3000, 3100, 3200, 3300)
+
+
+def port_tag(tag: str) -> str:
+    """The dev copy's local tag, with its port taken from the Port menu's
+    cookie (assets/dev-port.js) rather than fixed at 3000. The attributes
+    are the snippet's own; only the port in its address changes."""
+    attrs = dict(re.findall(r'([a-z-]+)="([^"]*)"', tag))
+    src = attrs.pop("src")
+    if f":{DEV_PORT_DEFAULT}/" not in src:
+        raise SystemExit(f"dev tag {src!r} is not on port {DEV_PORT_DEFAULT}")
+    src = src.replace(f":{DEV_PORT_DEFAULT}/", ":{port}/")
+    return f"<script>hdPhaveTag({json.dumps(src)}, {json.dumps(attrs)})</script>"
 
 
 # The Phave email blocks, on the dev copy's Email preferences and Unsubscribe
@@ -70,7 +85,7 @@ EMAIL_BLOCKS = {
 
 
 def block_snippet(name: str) -> str:
-    return f'{BLOCK_TAG}\n      <div data-phave-block="{name}"></div>'
+    return f'{port_tag(BLOCK_TAG)}\n      <div data-phave-block="{name}"></div>'
 
 
 # The Phave forms on the contact, pilot, library and case study pages, per
@@ -114,7 +129,7 @@ class Variant:
 
 
 STAGING = Variant("", STAGING_TAG, True, STAGING_FORMS)
-DEV = Variant("dev/", DEV_TAG, False, DEV_FORMS)
+DEV = Variant("dev/", port_tag(DEV_TAG), False, DEV_FORMS)
 VARIANTS = [STAGING, DEV]
 
 
@@ -151,6 +166,9 @@ CHROME_EN = {
     "lang_label": "Language",
     "dev_badge": "Dev",
     "dev_title": "Dev copy: this page loads the Phave site tag from a local Phave",
+    "port_label": "Local Phave port",
+    "port_other": "Other port",
+    "port_use": "Use",
     "tagline": "See churn coming. Act before renewal.",
     "country": "United States",
     "cols": {
@@ -179,6 +197,9 @@ CHROME_DE = {
     "lang_label": "Sprache",
     "dev_badge": "Dev",
     "dev_title": "Dev-Kopie: Diese Seite lädt das Phave Site-Tag aus einem lokalen Phave",
+    "port_label": "Lokaler Phave-Port",
+    "port_other": "Anderer Port",
+    "port_use": "Verwenden",
     "tagline": "Churn kommen sehen. Vor der Verlängerung handeln.",
     "country": "Vereinigte Staaten",
     "cols": {
@@ -412,6 +433,30 @@ def dev_badge(lang: Lang) -> str:
     return f'\n    <span class="dev-badge" title="{chrome["dev_title"]}">{chrome["dev_badge"]}</span>'
 
 
+def port_picker(lang: Lang) -> str:
+    """The dev copy's top-right corner: the Port menu (which local Phave its
+    site tag loads from). On a form page, assets/forms.js adds the Form
+    events panel's on and off button beside it."""
+    if _variant.public:
+        return ""
+    chrome = CHROME[lang.code]
+    picks = "\n        ".join(f'<button type="button" data-port="{p}">{p}</button>' for p in DEV_PORTS)
+    return f"""
+    <div class="dev-corner">
+    <details class="port-picker">
+      <summary aria-label="{chrome["port_label"]}: {DEV_PORT_DEFAULT}" title="{chrome["port_label"]}"><span class="port-now">:{DEV_PORT_DEFAULT}</span></summary>
+      <div class="port-menu">
+        <p class="port-title">{chrome["port_label"]}</p>
+        {picks}
+        <form class="port-form">
+          <input type="number" name="port" min="1" max="65535" inputmode="numeric" aria-label="{chrome["port_other"]}" placeholder="{chrome["port_other"]}">
+          <button type="submit">{chrome["port_use"]}</button>
+        </form>
+      </div>
+    </details>
+    </div>"""
+
+
 def header(page: Page, lang: Lang) -> str:
     chrome = CHROME[lang.code]
     items = []
@@ -429,7 +474,7 @@ def header(page: Page, lang: Lang) -> str:
         {nav_items}
       </ul>
     </nav>
-    {language_picker(page, lang)}
+    {language_picker(page, lang)}{port_picker(lang)}
   </div>
 </header>"""
 
@@ -509,6 +554,7 @@ def head(page: Page, lang: Lang) -> str:
     og_locale = lang.code.replace("-", "_")
     others = "".join(f'\n  <meta property="og:locale:alternate" content="{l.code.replace("-", "_")}">' for l in LANGS if l is not lang)
     first = f"\n  {PREF_HEAD}" if email_block(page) else ""
+    port_script = "" if _variant.public else f'\n  <script src="{asset("assets/dev-port.js")}"></script>'
     return f"""<head>{first}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -533,7 +579,7 @@ def head(page: Page, lang: Lang) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@700;800&amp;display=swap">
-  <link rel="stylesheet" href="{asset("assets/site.css")}">{page_ld}
+  <link rel="stylesheet" href="{asset("assets/site.css")}">{page_ld}{port_script}
   <!-- PHAVE SITE TAG GOES HERE -->
   {_variant.tag}
 </head>"""
