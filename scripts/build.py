@@ -434,12 +434,15 @@ def dev_badge(lang: Lang) -> str:
 
 
 def port_picker(lang: Lang) -> str:
-    """The dev copy's Port menu: which local Phave its site tag loads from."""
+    """The dev copy's top-right corner: the Port menu (which local Phave its
+    site tag loads from). On a form page, assets/forms.js adds the Form
+    events panel's on and off button beside it."""
     if _variant.public:
         return ""
     chrome = CHROME[lang.code]
     picks = "\n        ".join(f'<button type="button" data-port="{p}">{p}</button>' for p in DEV_PORTS)
     return f"""
+    <div class="dev-corner">
     <details class="port-picker">
       <summary aria-label="{chrome["port_label"]}: {DEV_PORT_DEFAULT}" title="{chrome["port_label"]}"><span class="port-now">:{DEV_PORT_DEFAULT}</span></summary>
       <div class="port-menu">
@@ -450,7 +453,8 @@ def port_picker(lang: Lang) -> str:
           <button type="submit">{chrome["port_use"]}</button>
         </form>
       </div>
-    </details>"""
+    </details>
+    </div>"""
 
 
 def header(page: Page, lang: Lang) -> str:

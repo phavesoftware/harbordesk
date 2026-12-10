@@ -2,7 +2,8 @@
 // templates and case study pages. It uses only the site tag's documented
 // page API, through the tag's queue, so it works whether or not the tag
 // has loaded yet. On the dev copy, or with ?formlog in the address, a
-// panel lists what the forms report.
+// panel lists what the forms report. On the dev copy a faint "log" button
+// in the top-right corner shows or hides it, kept in a cookie.
 (function () {
   "use strict";
 
@@ -31,7 +32,33 @@
     logList = document.createElement("ol");
     panel.append(title, logList);
     document.body.append(panel);
+    logToggle(panel);
     log("page script ready");
+  }
+
+  // Hiding the panel keeps it recording, so showing it again shows the
+  // page's events so far.
+  function logToggle(panel) {
+    var corner = document.querySelector(".dev-corner");
+    if (!corner) return;
+    var shown = !/(?:^|;\s*)hd_formlog=off/.test(document.cookie);
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "log-toggle";
+    button.textContent = "log";
+    button.title = "Form events panel";
+    function paint() {
+      panel.hidden = !shown;
+      button.setAttribute("aria-pressed", String(shown));
+    }
+    button.addEventListener("click", function () {
+      shown = !shown;
+      document.cookie = "hd_formlog=" + (shown ? "on" : "off") + "; path=/harbordesk; max-age=31536000; SameSite=Lax" +
+        (location.protocol === "https:" ? "; Secure" : "");
+      paint();
+    });
+    paint();
+    corner.prepend(button);
   }
 
   function one(id, value) {

@@ -143,7 +143,10 @@ builds and checks before anything exists in Phave. All four pages load
 address, a panel in the corner lists what the forms report: each form as
 it becomes ready (`forms.whenReady`), `setValues` results with any refused
 ids, `onValidate`, `forms.open` answering null, the `phv:form:success`
-event with its values, and the `phv.form.success` dataLayer push.
+event with its values, and the `phv.form.success` dataLayer push. On the
+dev copy a faint `log` beside the port in the top-right corner hides and
+shows the panel (struck through while hidden); the choice is kept in the
+`hd_formlog` cookie, and a hidden panel keeps recording.
 
 | Page | Like PTC's | Settings | What it tests |
 |---|---|---|---|
