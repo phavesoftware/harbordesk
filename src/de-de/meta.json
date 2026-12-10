@@ -122,5 +122,10 @@
   "_event": {
     "name": "Workshop „Churn-Risiko auf dem Prüfstand“",
     "description": "Eine 60-minütige Live-Arbeitssitzung für Customer-Success-Führungskräfte: wie Ihr Team Churn-Risiko heute erkennt, wo Accounts vor der Verlängerung durchrutschen und welche Kundengespräche früher stattfinden sollten."
+  },
+  "video/": {
+    "title": "Produktvideo: Harbor Desk in Aktion · Harbor Desk",
+    "description": "Kurze Rundgänge durch Harbor Desk vom Produktteam: Health Scores, Playbooks und der EBR Builder. Sagen Sie uns, wer Sie sind, und das Video wird freigeschaltet.",
+    "og_alt": "Harbor-Desk-Logo mit dem Satz: Churn kommen sehen. Vor der Verlängerung handeln."
   }
 }

@@ -129,13 +129,13 @@ The two hand-written test pages under `dev/test/` keep port 3000.
 
 ## Form test pages
 
-Four pages exercise Phave's form features the way a real marketing site
+Five pages exercise Phave's form features the way a real marketing site
 uses them. Each copy has its own form settings: `STAGING_FORMS` and
 `DEV_FORMS` in `build.py`, keyed by name. A form setting holds an embed key
 (Phave: the form tactic's Embed panel); a field setting holds a field id
 from the form. Leave a value empty and the page shows "This form is not
 connected yet." in that spot (or the plain link still works), so the site
-builds and checks before anything exists in Phave. All four pages load
+builds and checks before anything exists in Phave. All five pages load
 `assets/forms.js`, which uses only the documented page API
 (`window.__phv.q`).
 
@@ -154,6 +154,7 @@ shows the panel (struck through while hidden); the choice is kept in the
 | `/pilot/` | Embedded form over a background image | `pilot`, `pilot_plan`, `pilot_email` | `forms.load` into a page element; the form's own look on a dark hero; `setValues` on a page-settable hidden field from the plan buttons; `onValidate` refusing free-mail addresses |
 | `/resources/templates/` | Pop-ups on gated assets, the footer form | `asset`, `asset_name`, `tour`, `newsletter` | `data-phave-form-open` on links (the link still works when the form is quiet); the asset's name into a hidden field when the pop-up opens; an event display rule; `forms.load` for the newsletter |
 | `/customers/tidewater-freight/` | Case study "Download PDF" | `case_study`, `newsletter` | `forms.open` from page code; `onSuccess` returning `false` to close the pop-up and show the page's own download; `forms.open` answering null after a recent submit; the dataLayer push |
+| `/video/` | Gated video, form beside the player | `video` | A hidden field whose first source is a Page element (`#player`, attribute `data-video-id`), read at submit; the buttons change or remove the attribute after the form loads; with no attribute it falls through to the URL parameter `video`, then the static value `none`. Not indexed, linked from nowhere |
 
 **Set up in Phave** (Harbor Desk on staging, or the local subscription for
 the dev copy), then put the keys and ids into the matching dictionary and
@@ -175,6 +176,10 @@ rebuild:
    templates page sends it halfway through.
 5. **newsletter**: email only, inline.
 6. **case_study**: a gated download for the PDF, opening as a pop-up.
+7. **video**: first name, last name, work email and company, plus a hidden
+   "Video ID" field (a person field) with three sources in order: Page
+   element, selector `#player`, attribute `data-video-id`; URL parameter
+   `video`; Static value `none`. Embed it on the Site, inline.
 
 Two more pages test the embed codes themselves, on the dev copy only and
 linked from nowhere (plain `.html` files, so `build.py` and `check.py` leave

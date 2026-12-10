@@ -1,0 +1,57 @@
+<section class="hero hero-harbor">
+  <div class="wrap grid-2">
+    <div>
+      <p class="tagline">Produktvideo</p>
+      <h1>Sehen Sie Harbor Desk mit echten Accounts arbeiten.</h1>
+      <p>
+        Kurze Rundgänge vom Produktteam. Sagen Sie uns, wer Sie sind, und das
+        Video wird freigeschaltet.
+      </p>
+      <div id="player" class="video-player" data-video-id="hd-health-scores-101" aria-live="polite">
+        <span class="video-play" aria-hidden="true"></span>
+        <strong data-hd-video-title>Health Scores in 6 Minuten</strong>
+        <span>Video-ID: <code data-hd-video-shown>hd-health-scores-101</code></span>
+      </div>
+      <div class="plan-picker video-picker" role="group" aria-label="Video">
+        <button type="button" class="plan" data-hd-video="hd-health-scores-101" data-hd-video-for="#player" aria-pressed="true">
+          <strong>Health Scores in 6 Minuten</strong><span>hd-health-scores-101</span>
+        </button>
+        <button type="button" class="plan" data-hd-video="hd-playbooks-tour" data-hd-video-for="#player" aria-pressed="false">
+          <strong>Ein Rundgang durch Playbooks</strong><span>hd-playbooks-tour</span>
+        </button>
+        <button type="button" class="plan" data-hd-video="hd-ebr-builder" data-hd-video-for="#player" aria-pressed="false">
+          <strong>Ein EBR-Deck erstellen</strong><span>hd-ebr-builder</span>
+        </button>
+        <button type="button" class="plan" data-hd-video="" data-hd-video-for="#player" aria-pressed="false">
+          <strong>Kein Video im Player</strong><span>Erst die Adresse, dann none</span>
+        </button>
+      </div>
+    </div>
+    <div class="form-card">
+      <h2>Video freischalten</h2>
+      <p class="form-intro">Dauert zehn Sekunden. Wir geben Ihre Daten nie weiter.</p>
+      <div id="video-form" data-hd-load="{{form:video}}">
+        <p class="form-note">Formular wird geladen…</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <p class="eyebrow">Was das Formular liest</p>
+    <h2>Das Formular erkennt das Video, das Sie gerade ansehen.</h2>
+    <p>
+      Die versteckte Video-ID wird beim Absenden aus dem Player gelesen. Sie
+      nennt also das gewählte Video, auch wenn Sie es erst nach dem Laden des
+      Formulars gewählt haben. Ist im Player nichts gesetzt, gilt
+      <code>?video=</code> aus der Adresse, und ohne beides wird
+      <code>none</code> gespeichert.
+    </p>
+    <p>
+      Probieren Sie es mit <a href="?video=from-the-address">?video=from-the-address</a>
+      und der letzten Schaltfläche oben.
+    </p>
+  </div>
+</section>
+<script src="{{base}}/assets/forms.js" defer></script>
