@@ -84,8 +84,8 @@ dev copy at another local subscription, replace `DEV_TAG` with the snippet
 from that Phave's Settings → Web → Write keys (allowed origin
 `https://phavesoftware.github.io`, still on port 3000) and rebuild.
 
-**The Port menu.** The dev pages' header has a port menu beside the
-language menu (it shows `:3000`). Pick 3000, 3100, 3200 or 3300, or type
+**The Port menu.** The dev pages have a port menu in the header's
+top-right corner: a faint `:3000` that shows on hover. Pick 3000, 3100, 3200 or 3300, or type
 another port, and the page reloads with the site tag loaded from that port
 on `beacon.local-phave.localhost`. The choice is kept in the
 `hd_phave_port` cookie (path `/harbordesk/dev`, a year), so every dev page

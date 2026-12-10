@@ -439,7 +439,8 @@ def port_picker(lang: Lang) -> str:
         return ""
     chrome = CHROME[lang.code]
     picks = "\n        ".join(f'<button type="button" data-port="{p}">{p}</button>' for p in DEV_PORTS)
-    return f"""<details class="lang-picker port-picker">
+    return f"""
+    <details class="port-picker">
       <summary aria-label="{chrome["port_label"]}: {DEV_PORT_DEFAULT}" title="{chrome["port_label"]}"><span class="port-now">:{DEV_PORT_DEFAULT}</span></summary>
       <div class="port-menu">
         <p class="port-title">{chrome["port_label"]}</p>
@@ -449,8 +450,7 @@ def port_picker(lang: Lang) -> str:
           <button type="submit">{chrome["port_use"]}</button>
         </form>
       </div>
-    </details>
-    """
+    </details>"""
 
 
 def header(page: Page, lang: Lang) -> str:
@@ -470,7 +470,7 @@ def header(page: Page, lang: Lang) -> str:
         {nav_items}
       </ul>
     </nav>
-    {port_picker(lang)}{language_picker(page, lang)}
+    {language_picker(page, lang)}{port_picker(lang)}
   </div>
 </header>"""
 

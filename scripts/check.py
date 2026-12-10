@@ -134,7 +134,7 @@ def check_page(rel: Path, html: str) -> None:
             problems.append(f"{rel}: dev page missing noindex")
         if 'class="dev-badge"' not in html:
             problems.append(f"{rel}: dev page missing its badge")
-        if 'class="lang-picker port-picker"' not in html or "/assets/dev-port.js\"></script>\n  <!-- PHAVE SITE TAG" not in html:
+        if '<details class="port-picker">' not in html or "/assets/dev-port.js\"></script>\n  <!-- PHAVE SITE TAG" not in html:
             problems.append(f"{rel}: dev page missing its Port menu, or its script before the tag")
         if f'<link rel="canonical" href="{ORIGIN}{BASE}/{prefix[len(variant_prefix):]}' not in html:
             problems.append(f"{rel}: dev page canonical must be the staging page")

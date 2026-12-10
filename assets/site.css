@@ -67,18 +67,19 @@ p { margin: 0 0 16px; }
 .lang-picker li a:hover { background: var(--color-background); color: var(--color-primary); }
 .lang-picker li a[aria-current="true"] { background: var(--color-background); }
 .lang-picker li a[aria-current="true"]::after { content: ""; margin-left: auto; width: 5px; height: 10px; border-right: 2px solid var(--color-primary); border-bottom: 2px solid var(--color-primary); transform: rotate(45deg) translateY(-2px); }
-/* Port menu (dev copy only): which local Phave the site tag loads from */
-.port-picker .port-now { font-variant-numeric: tabular-nums; }
-.port-menu { position: absolute; right: 0; top: calc(100% + 8px); padding: 10px; min-width: 200px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--color-surface); border-radius: var(--radius); box-shadow: var(--shadow), 0 0 0 1px var(--color-line); z-index: 6; }
-.port-title { grid-column: 1 / -1; margin: 0 0 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-neutral); }
-.port-menu button { min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--color-background); color: var(--color-ink); font: inherit; font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; cursor: pointer; }
+/* Port menu (dev copy only): which local Phave the site tag loads from.
+   Faint in the header's top-right corner, so only a developer looks for it. */
+.port-picker { position: absolute; top: 2px; right: 6px; z-index: 6; }
+.port-picker summary { list-style: none; cursor: pointer; padding: 2px 4px; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-neutral); opacity: 0.3; transition: opacity 0.15s; }
+.port-picker summary::-webkit-details-marker { display: none; }
+.port-picker summary:hover, .port-picker summary:focus-visible, .port-picker[open] summary { opacity: 1; }
+.port-menu { position: absolute; right: 0; top: calc(100% + 4px); padding: 8px; width: 168px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--color-surface); border-radius: 8px; box-shadow: var(--shadow), 0 0 0 1px var(--color-line); }
+.port-title { grid-column: 1 / -1; margin: 0 0 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-neutral); }
+.port-menu button { min-height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: var(--color-background); color: var(--color-ink); font: inherit; font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; cursor: pointer; }
 .port-menu button:hover, .port-menu button[aria-current="true"] { color: var(--color-primary); box-shadow: inset 0 0 0 1.5px var(--color-primary); }
-.port-form { grid-column: 1 / -1; display: flex; gap: 6px; margin-top: 4px; }
-.port-form input { flex: 1; min-width: 0; min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; box-shadow: inset 0 0 0 1.5px var(--color-line); background: var(--color-surface); color: var(--color-ink); font: inherit; font-size: 15px; }
+.port-form { grid-column: 1 / -1; display: flex; gap: 4px; margin-top: 2px; }
+.port-form input { flex: 1; min-width: 0; min-height: 28px; padding: 0 8px; border: 0; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--color-line); background: var(--color-surface); color: var(--color-ink); font: inherit; font-size: 13px; }
 .port-form input[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--color-primary); }
-@media (max-width: 899px) {
-  .port-picker + .lang-picker { margin-left: 0; }
-}
 .dev-badge { margin-right: auto; padding: 3px 10px; border-radius: 999px; background: var(--color-accent); color: var(--color-ink); font-weight: 800; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
 .flag { display: block; width: 20px; height: 14px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px var(--color-line); }
 
