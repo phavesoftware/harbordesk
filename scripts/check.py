@@ -85,7 +85,6 @@ def check_page(rel: Path, html: str) -> None:
     readable_attrs = " ".join(m.group(2) for m in en_gb._READABLE_ATTR.finditer(visible))
     visible = re.sub(r"<[^>]+>", " ", visible) + " " + readable_attrs
 
-    tag_src = re.escape(re.search(r'src="([^"]+)"', variant.tag).group(1))
     for pattern, label in [
         (r"<title>[^<]+</title>", "title"),
         (r'<meta name="description" content="[^"]+">', "meta description"),
@@ -102,7 +101,7 @@ def check_page(rel: Path, html: str) -> None:
         (r"<footer class=\"site-footer\">", "footer"),
         (r'<details class="lang-picker">', "language picker"),
         (r'<link rel="alternate" hreflang="x-default"', "x-default alternate"),
-        (rf"<!-- PHAVE SITE TAG GOES HERE -->\s*<script async src=\"{tag_src}\"", "site tag comment"),
+        (rf"<!-- PHAVE SITE TAG GOES HERE -->\s*{re.escape(variant.tag)}", "site tag comment"),
     ]:
         if not re.search(pattern, html):
             problems.append(f"{rel}: missing {label}")
@@ -135,10 +134,12 @@ def check_page(rel: Path, html: str) -> None:
             problems.append(f"{rel}: dev page missing noindex")
         if 'class="dev-badge"' not in html:
             problems.append(f"{rel}: dev page missing its badge")
+        if 'class="lang-picker port-picker"' not in html or "/assets/dev-port.js\"></script>\n  <!-- PHAVE SITE TAG" not in html:
+            problems.append(f"{rel}: dev page missing its Port menu, or its script before the tag")
         if f'<link rel="canonical" href="{ORIGIN}{BASE}/{prefix[len(variant_prefix):]}' not in html:
             problems.append(f"{rel}: dev page canonical must be the staging page")
-    elif 'class="dev-badge"' in html:
-        problems.append(f"{rel}: staging page carries the dev badge")
+    elif 'class="dev-badge"' in html or "port-picker" in html or "dev-port.js" in html:
+        problems.append(f"{rel}: staging page carries the dev badge or Port menu")
 
     title = re.search(r"<title>([^<]+)</title>", html)
     if title:
