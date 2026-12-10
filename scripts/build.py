@@ -88,13 +88,13 @@ def block_snippet(name: str) -> str:
     return f'{port_tag(BLOCK_TAG)}\n      <div data-phave-block="{name}"></div>'
 
 
-# The Phave forms on the contact, pilot, library and case study pages, per
+# The Phave forms on the contact, pilot, library, case study and video pages, per
 # copy, because each copy talks to its own subscription. A form is named by
 # the code in its embed line (Form tactic > Host my form > Embed code for,
 # the value of data-phave-form); a field by its Field id (the field's
 # settings in the form editor). "" until the form exists there: the page
 # then says the form is not connected and its buttons do nothing.
-FORM_NAMES = ("contact", "pilot", "asset", "tour", "newsletter", "case_study")
+FORM_NAMES = ("contact", "pilot", "asset", "tour", "newsletter", "case_study", "video")
 FIELD_NAMES = ("pilot_plan", "pilot_email", "asset_name")
 STAGING_FORMS: dict[str, str] = {
     "contact": "f1wtapw204a0aof",
@@ -103,6 +103,7 @@ STAGING_FORMS: dict[str, str] = {
     "tour": "f1i6h63w0g61lzd",
     "newsletter": "f1hwm04w0anf4w8",
     "case_study": "f14ueqf61juv1an",
+    "video": "",
     "pilot_plan": "2f11a45a-6a2c-49b8-b9a3-b41a1f587f90",
     "pilot_email": "51556d3a-b063-4833-a96e-43596a4d42b7",
     "asset_name": "74fb633c-c197-4203-9517-b19392a06cbc",
@@ -114,6 +115,7 @@ DEV_FORMS: dict[str, str] = {
     "tour": "f0xymbuk18hnaei",
     "newsletter": "f10eyop010cakmb",
     "case_study": "f0dpjfdh1ovcf9k",
+    "video": "f0j5dmpo15cgj76",
     "pilot_plan": "aaac4266-96f5-425a-9918-f2fa213e1e9f",
     "pilot_email": "2dc1e402-713a-4feb-b50f-85be57d28c11",
     "asset_name": "48c44e0a-e2dc-44e2-8e72-2e477ac051dc",
@@ -334,6 +336,9 @@ PAGES = [
          "Talk to Harbor Desk about pricing, a demo, your account or a partnership. Tell us where you are and the team in your time zone replies within one business day.", None),
     Page("pilot/", "pilot.html", "Start a 30-day pilot on your own accounts · Harbor Desk",
          "Run Harbor Desk on your own book of accounts for 30 days on Growth or Enterprise, with the pilot fee credited against your first year.", "pricing"),
+    Page("video/", "video.html", "Product video: watch Harbor Desk work · Harbor Desk",
+         "Short Harbor Desk walk-throughs from the product team: Health Scores, Playbooks and the EBR Builder. Tell us who you are and start watching.",
+         "resources", index=False),
     Page("resources/templates/", "templates.html", "Templates and guides for customer success teams · Harbor Desk",
          "Free templates from Harbor Desk: an EBR deck, a health score worksheet and a renewal risk playbook kit, plus a three-minute product tour.", "resources"),
     Page("customers/tidewater-freight/", "case-tidewater.html",

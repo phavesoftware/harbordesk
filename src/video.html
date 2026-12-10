@@ -1,0 +1,56 @@
+<section class="hero hero-harbor">
+  <div class="wrap grid-2">
+    <div>
+      <p class="tagline">Product video</p>
+      <h1>Watch Harbor Desk work on a real book of accounts.</h1>
+      <p>
+        Short walk-throughs from the product team. Tell us who you are and
+        start watching.
+      </p>
+      <div id="player" class="video-player" data-video-id="hd-health-scores-101" aria-live="polite">
+        <span class="video-play" aria-hidden="true"></span>
+        <strong data-hd-video-title>Health Scores in 6 minutes</strong>
+        <span>Video ID: <code data-hd-video-shown>hd-health-scores-101</code></span>
+      </div>
+      <div class="plan-picker video-picker" role="group" aria-label="Video">
+        <button type="button" class="plan" data-hd-video="hd-health-scores-101" data-hd-video-for="#player" aria-pressed="true">
+          <strong>Health Scores in 6 minutes</strong><span>hd-health-scores-101</span>
+        </button>
+        <button type="button" class="plan" data-hd-video="hd-playbooks-tour" data-hd-video-for="#player" aria-pressed="false">
+          <strong>A Playbooks tour</strong><span>hd-playbooks-tour</span>
+        </button>
+        <button type="button" class="plan" data-hd-video="hd-ebr-builder" data-hd-video-for="#player" aria-pressed="false">
+          <strong>Build an EBR deck</strong><span>hd-ebr-builder</span>
+        </button>
+        <button type="button" class="plan" data-hd-video="" data-hd-video-for="#player" aria-pressed="false">
+          <strong>No video on the player</strong><span>The address, then none</span>
+        </button>
+      </div>
+    </div>
+    <div class="form-card">
+      <h2>Watch the video</h2>
+      <p class="form-intro">Takes ten seconds. We never share your details.</p>
+      <div id="video-form" data-hd-load="{{form:video}}">
+        <p class="form-note">Loading the form…</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <p class="eyebrow">What the form reads</p>
+    <h2>The form picks up the video you are on.</h2>
+    <p>
+      The form's hidden Video ID is read from the player when you submit, so
+      it names the video you picked, even if you picked it after the form
+      loaded. With nothing on the player it takes <code>?video=</code> from
+      the address, and with neither it records <code>none</code>.
+    </p>
+    <p>
+      Try it with <a href="?video=from-the-address">?video=from-the-address</a>
+      and the last button above.
+    </p>
+  </div>
+</section>
+<script src="{{base}}/assets/forms.js" defer></script>

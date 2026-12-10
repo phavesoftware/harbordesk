@@ -146,6 +146,30 @@
     });
   }
 
+  // Video: the buttons change the player's data-video-id, which the form's
+  // hidden field reads from the page when the visitor submits. An empty
+  // value removes the attribute, so the field falls through to ?video=.
+  function bindVideos() {
+    document.querySelectorAll("[data-hd-video]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var target = button.getAttribute("data-hd-video-for");
+        var player = document.querySelector(target);
+        if (!player) return;
+        var id = button.getAttribute("data-hd-video");
+        document.querySelectorAll('[data-hd-video-for="' + target + '"]').forEach(function (other) {
+          other.setAttribute("aria-pressed", String(other === button));
+        });
+        if (id) player.setAttribute("data-video-id", id);
+        else player.removeAttribute("data-video-id");
+        var title = player.querySelector("[data-hd-video-title]");
+        var shown = player.querySelector("[data-hd-video-shown]");
+        if (title) title.textContent = button.querySelector("strong").textContent;
+        if (shown) shown.textContent = id || "(none)";
+        log("player data-video-id " + (id ? "= " + id : "removed"));
+      });
+    });
+  }
+
   function workEmailCheck(form, field) {
     form.onValidate(function (values) {
       var email = String(values[field] || "");
@@ -242,6 +266,7 @@
   watchForms();
   rememberAsset();
   bindPlans();
+  bindVideos();
   loadForms();
   bindOpeners();
   bindTour();
